@@ -1,6 +1,6 @@
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 import streamlit as st
-from src.llm import model , structured_model
+from src.llm import model , structured_model , intent_model
 from src.router import needs_classification
 
 st.set_page_config(
@@ -29,11 +29,22 @@ if user_input:
 
     # Customer query classification
     classification = None
-    if needs_classification(user_input):    # classification kab call hoga kab nhi / see router.py in src
-        try:
-          classification = structured_model.invoke(user_input)
-        except Exception as e:
-            print(f"Classification Error: {e}")
+    try:
+        intent = intent_model.invoke([
+            SystemMessage(content="""
+                You are an intent classification system.
+                Classify customer support queries as Support.
+                Classify greetings and general conversations as General.
+                Never answer the user's query.
+            """),
+            HumanMessage(content=user_input)
+        ])
+        print("Detected Intent:", intent.intent)
+        if intent.intent == "Support":
+         classification = structured_model.invoke(user_input)
+
+    except Exception as e:
+     print(f"Classification Error: {e}")
 
 
     st.session_state.messages.append({"role": "user", "content": user_input})

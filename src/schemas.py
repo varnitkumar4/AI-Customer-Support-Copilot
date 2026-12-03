@@ -28,3 +28,8 @@ class CustomerQuery(BaseModel):
     summary: str = Field(
         description="Short summary of customer query"
     )
+
+class IntentResult(BaseModel):
+    intent: Literal["Support", "General"] = Field(
+        description="Determine whether the user query is related to customer support or general conversation"
+    )
