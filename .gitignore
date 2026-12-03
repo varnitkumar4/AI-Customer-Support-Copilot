@@ -1,0 +1,7 @@
+AIProjvenv/
+__pycache__/
+.env
+*.pyc
+.streamlit/secrets.toml
+tempCodeRunnerFile.py
+test_structured_output.py
