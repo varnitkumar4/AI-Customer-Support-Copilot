@@ -1,8 +1,14 @@
 # 🤝 AI Customer Support & Resolution Copilot
 
-An AI-powered customer support assistant built using **LangChain, Groq LLM, RAG, ChromaDB, Hugging Face Embeddings, and Streamlit**.
+An AI-powered customer support assistant built using **LangChain, Groq LLM, Retrieval-Augmented Generation (RAG), ChromaDB, Hugging Face Embeddings, and Streamlit**.
 
 The application helps customers get quick, context-aware answers to common support questions using company policy documents. It also classifies customer queries, identifies priority and sentiment, and handles follow-up questions using conversation history.
+
+## 🌐 Live Demo
+
+**Try the application:** [AI Customer Support Copilot](https://ai-customer-support-copilot-arundnp5rgpz28zxexgeh7.streamlit.app/)
+
+**GitHub Repository:** [AI Customer Support & Resolution Copilot](https://github.com/varnitkumar4/AI-Customer-Support-Copilot)
 
 ## 🚀 Key Features
 
@@ -35,7 +41,8 @@ The application helps customers get quick, context-aware answers to common suppo
 
 `sentence-transformers/all-MiniLM-L6-v2`
 
-Embedding dimensions: **384**
+- Embedding dimensions: **384**
+- Used for generating vector representations of policy documents and queries.
 
 ## 🧠 Project Architecture
 
@@ -64,6 +71,7 @@ AI-Customer-Support-Copilot/
 │   └── chroma_db/
 │
 ├── src/
+│   ├── __init__.py
 │   ├── config.py
 │   ├── llm.py
 │   ├── schemas.py
@@ -79,9 +87,12 @@ AI-Customer-Support-Copilot/
 │
 ├── app.py
 ├── requirements.txt
-├── .env
+├── runtime.txt
+├── .env.example
 └── .gitignore
 ```
+
+*Note: `data/chroma_db/` is generated locally and is excluded from Git.*
 
 ## ⚙️ Installation & Setup
 
@@ -133,6 +144,8 @@ python -m src.vector_store
 
 This loads the policy documents, splits them into chunks, generates embeddings, and stores them in ChromaDB.
 
+The application also initializes the vector database automatically when the collection is empty.
+
 ### 6. Run the application
 
 ```bash
@@ -146,17 +159,21 @@ Open the local URL displayed in your terminal.
 **Example 1: Refund Query**
 
 User:
+
 > How long does a refund take after approval?
 
 Assistant:
+
 > After approval, refunds are generally processed within 5 to 7 business days.
 
 **Example 2: Follow-up Question**
 
 User:
+
 > What if it gets delayed?
 
 Assistant:
+
 > If a refund is delayed, please contact customer support and provide your order ID.
 
 ## 🔒 Current Limitations
