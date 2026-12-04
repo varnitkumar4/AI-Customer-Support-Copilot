@@ -1,24 +1,37 @@
+
 from langchain_chroma import Chroma
 
 from src.ingestion import chunks
 from src.embeddings import embedding_model
 
-# Delete existing collection before rebuilding
-Chroma(
-    collection_name="customer_support",
-    embedding_function=embedding_model,
-    persist_directory="./data/chroma_db"
-).delete_collection()
 
-# Create vector database
-vector_store = Chroma.from_documents(
-    documents=chunks,
-    embedding=embedding_model,
-    collection_name="customer_support",
-    persist_directory="./data/chroma_db"
-)
+def create_vector_store():
 
-print("Total Chunks Stored:", vector_store._collection.count())
+    # Load or create ChromaDB collection
+    vector_store = Chroma(
+        collection_name="customer_support",
+        embedding_function=embedding_model,
+        persist_directory="./data/chroma_db"
+    )
+
+    # Build database only if collection is empty
+    if vector_store._collection.count() == 0:
+
+        print("Building ChromaDB for the first time...")
+
+        vector_store.add_documents(chunks)
+
+    else:
+        print("Existing ChromaDB found. Skipping database creation.")
+
+    print("Total Chunks Stored:", vector_store._collection.count())
+
+    return vector_store
+
+
+if __name__ == "__main__":
+    create_vector_store()
+
 
 
 # # Test semantic search

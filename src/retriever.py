@@ -1,13 +1,10 @@
-from langchain_chroma import Chroma
 
-from src.embeddings import embedding_model
+from src.vector_store import create_vector_store
 
-# Load existing vector database
-vector_store = Chroma(
-    collection_name="customer_support",
-    embedding_function=embedding_model,
-    persist_directory="./data/chroma_db"
-)
+
+# Load or create vector database
+vector_store = create_vector_store()
+
 
 # Create retriever
 retriever = vector_store.as_retriever(
