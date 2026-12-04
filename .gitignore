@@ -1,7 +1,7 @@
-AIProjvenv/
-__pycache__/
 .env
+__pycache__/
 *.pyc
-.streamlit/secrets.toml
-tempCodeRunnerFile.py
-test_structured_output.py
+AIProjvenv/
+venv/
+.venv/
+data/chroma_db/
